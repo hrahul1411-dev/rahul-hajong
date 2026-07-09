@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Hajong — Head of CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void:#0B0F12;
+    --bg-panel:#141A1F;
+    --bg-panel-raised:#1B232A;
+    --text-primary:#EDF1F3;
+    --text-muted:#8FA0AB;
+    --text-faint:#5C6B75;
+    --accent-signal:#4FD1C5;
+    --accent-signal-dim:rgba(79,209,197,0.14);
+    --accent-alert:#F5A623;
+    --accent-alert-dim:rgba(245,166,35,0.14);
+    --border-hair:#242E36;
+    --border-hair-soft:#1C242B;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    background:var(--bg-void);
+    color:var(--text-primary);
+    font-family:var(--font-body);
+    line-height:1.6;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--accent-signal); color:#04201D; }
+
+  :focus-visible{
+    outline:2px solid var(--accent-signal);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-signal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:16px; height:1px;
+    background:var(--accent-signal);
+    display:inline-block;
+  }
+
+  /* ---------- STATUS BAR / NAV ---------- */
+  .statusbar{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(11,15,18,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-hair);
+  }
+  .statusbar-inner{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+    height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family:var(--font-mono);
+    font-size:12px;
+  }
+  .brand{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.02em;
+    color:var(--text-primary);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .brand span{ color:var(--accent-signal); }
+
+  .nav-links{
+    display:flex;
+    gap:28px;
+    color:var(--text-muted);
+  }
+  .nav-links a{
+    transition:color .2s ease;
+    letter-spacing:0.04em;
+  }
+  .nav-links a:hover{ color:var(--accent-signal); }
+
+  .status-pill{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--accent-signal);
+    white-space:nowrap;
+  }
+  .status-dot{
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--accent-signal);
+    box-shadow:0 0 0 0 rgba(79,209,197,0.6);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(79,209,197,0.55); }
+    70%{ box-shadow:0 0 0 8px rgba(79,209,197,0); }
+    100%{ box-shadow:0 0 0 0 rgba(79,209,197,0); }
+  }
+
+  @media (max-width:760px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:150px 0 60px;
+    border-bottom:1px solid var(--border-hair-soft);
+  }
+  .hero-role{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--accent-alert);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin-bottom:20px;
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(44px, 8vw, 84px);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    margin-bottom:22px;
+  }
+  .hero-sub{
+    font-size:18px;
+    color:var(--text-muted);
+    max-width:640px;
+    margin-bottom:30px;
+  }
+  .hero-companies{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-faint);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:38px;
+  }
+  .hero-companies b{ color:var(--text-muted); font-weight:500; }
+
+  .cta-row{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:56px;
+  }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:13px 22px;
+    border-radius:4px;
+    border:1px solid var(--border-hair);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:all .2s ease;
+  }
+  .btn-primary{
+    background:var(--accent-signal);
+    color:#04201D;
+    border-color:var(--accent-signal);
+    font-weight:600;
+  }
+  .btn-primary:hover{ background:#6ce0d5; }
+  .btn-ghost{ color:var(--text-primary); }
+  .btn-ghost:hover{ border-color:var(--accent-signal); color:var(--accent-signal); }
+
+  /* ---------- TICKER ---------- */
+  .ticker-frame{
+    border-top:1px solid var(--border-hair);
+    border-bottom:1px solid var(--border-hair);
+    background:var(--bg-panel);
+    overflow:hidden;
+    position:relative;
+  }
+  .ticker-frame::before, .ticker-frame::after{
+    content:'';
+    position:absolute; top:0; bottom:0; width:70px; z-index:2;
+  }
+  .ticker-frame::before{ left:0; background:linear-gradient(90deg, var(--bg-panel), transparent); }
+  .ticker-frame::after{ right:0; background:linear-gradient(-90deg, var(--bg-panel), transparent); }
+  .ticker-track{
+    display:flex;
+    width:max-content;
+    animation:scroll-left 42s linear infinite;
+    padding:14px 0;
+  }
+  @keyframes scroll-left{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  .ticker-item{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--text-muted);
+    white-space:nowrap;
+    padding:0 28px;
+    border-right:1px solid var(--border-hair);
+  }
+  .ticker-item b{ color:var(--accent-signal); font-weight:600; }
+
+  /* ---------- KPI STRIP ---------- */
+  .kpi-strip{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    border-bottom:1px solid var(--border-hair-soft);
+  }
+  .kpi{
+    padding:34px 28px;
+    border-right:1px solid var(--border-hair-soft);
+  }
+  .kpi:last-child{ border-right:none; }
+  .kpi-num{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:34px;
+    color:var(--accent-signal);
+    margin-bottom:6px;
+  }
+  .kpi-label{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--text-muted);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  @media (max-width:760px){
+    .kpi-strip{ grid-template-columns:repeat(2,1fr); }
+    .kpi:nth-child(2){ border-right:none; }
+  }
+
+  /* ---------- SECTION BASE ---------- */
+  section{ padding:100px 0; }
+  section.tight{ padding:80px 0; }
+  h2{
+    font-family:var(--font-display);
+    font-size:clamp(28px, 4vw, 38px);
+    font-weight:600;
+    margin-bottom:34px;
+    letter-spacing:-0.01em;
+  }
+  .section-border{ border-top:1px solid var(--border-hair-soft); }
+
+  .summary-text{
+    font-size:19px;
+    color:var(--text-muted);
+    max-width:760px;
+    line-height:1.75;
+  }
+  .summary-text strong{ color:var(--text-primary); font-weight:600; }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{ position:relative; }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:9px; top:8px; bottom:8px;
+    width:1px;
+    background:var(--border-hair);
+  }
+  .t-item{
+    position:relative;
+    padding:0 0 52px 44px;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .t-item.visible{ opacity:1; transform:translateY(0); }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-dot{
+    position:absolute;
+    left:0; top:4px;
+    width:19px; height:19px;
+    border-radius:50%;
+    background:var(--bg-panel);
+    border:1px solid var(--border-hair);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .t-dot::after{
+    content:'';
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--text-faint);
+  }
+  .t-item.active .t-dot{ border-color:var(--accent-signal); }
+  .t-item.active .t-dot::after{
+    background:var(--accent-signal);
+    animation:pulse 2.2s infinite;
+  }
+
+  .t-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:6px;
+  }
+  .t-role{
+    font-family:var(--font-display);
+    font-size:21px;
+    font-weight:600;
+  }
+  .t-badge{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    padding:3px 9px;
+    border-radius:20px;
+    text-transform:uppercase;
+    border:1px solid var(--border-hair);
+    color:var(--text-faint);
+  }
+  .t-item.active .t-badge{
+    color:var(--accent-signal);
+    border-color:var(--accent-signal-dim);
+    background:var(--accent-signal-dim);
+  }
+  .t-meta{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--text-muted);
+    margin-bottom:16px;
+  }
+  .t-meta .sep{ color:var(--text-faint); margin:0 6px; }
+
+  .t-bullets{ list-style:none; }
+  .t-bullets li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:9px;
+    color:var(--text-muted);
+    font-size:15px;
+    max-width:660px;
+  }
+  .t-bullets li::before{
+    content:'—';
+    position:absolute; left:0; top:0;
+    color:var(--text-faint);
+  }
+
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+  }
+  .chip{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    padding:5px 10px;
+    border-radius:4px;
+    background:var(--bg-panel);
+    border:1px solid var(--border-hair);
+    color:var(--accent-alert);
+  }
+
+  /* Early career condensed ladder */
+  .ladder{
+    margin-top:18px;
+    border:1px solid var(--border-hair-soft);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .ladder-note{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--accent-signal);
+    background:var(--accent-signal-dim);
+    padding:10px 16px;
+    letter-spacing:0.03em;
+  }
+  .ladder-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 16px;
+    border-top:1px solid var(--border-hair-soft);
+    font-size:14px;
+  }
+  .ladder-role{ color:var(--text-primary); }
+  .ladder-date{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--text-faint);
+    white-space:nowrap;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--border-hair-soft);
+    border:1px solid var(--border-hair-soft);
+  }
+  .project-card{
+    background:var(--bg-void);
+    padding:32px;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .project-card.visible{ opacity:1; transform:translateY(0); }
+  .project-id{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--text-faint);
+    margin-bottom:10px;
+    letter-spacing:0.08em;
+  }
+  .project-title{
+    font-family:var(--font-display);
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .project-dur{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--accent-alert);
+    margin-bottom:14px;
+  }
+  .project-desc{
+    color:var(--text-muted);
+    font-size:14.5px;
+  }
+  @media (max-width:760px){
+    .project-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .achieve-list{ list-style:none; display:grid; gap:14px; }
+  .achieve-item{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    padding:18px 20px;
+    background:var(--bg-panel);
+    border:1px solid var(--border-hair-soft);
+    border-radius:6px;
+  }
+  .achieve-check{
+    font-family:var(--font-mono);
+    color:var(--accent-signal);
+    font-size:14px;
+    margin-top:2px;
+    flex-shrink:0;
+  }
+  .achieve-text{ font-size:15px; color:var(--text-muted); }
+  .achieve-text b{ color:var(--text-primary); font-weight:600; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px 48px;
+  }
+  .skill-group-title{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--accent-signal);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:14px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--border-hair-soft);
+  }
+  .skill-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .skill-chip{
+    font-size:13.5px;
+    padding:7px 13px;
+    border-radius:20px;
+    border:1px solid var(--border-hair);
+    color:var(--text-muted);
+  }
+  @media (max-width:760px){
+    .skill-groups{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:22px 0;
+    border-top:1px solid var(--border-hair-soft);
+    flex-wrap:wrap;
+  }
+  .edu-row:last-child{ border-bottom:1px solid var(--border-hair-soft); }
+  .edu-degree{ font-family:var(--font-display); font-size:17px; font-weight:600; }
+  .edu-school{ color:var(--text-muted); font-size:14px; margin-top:4px; }
+  .edu-date{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--text-faint);
+    white-space:nowrap;
+  }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    padding:110px 0 60px;
+    border-top:1px solid var(--border-hair-soft);
+    text-align:center;
+  }
+  .footer-cta{
+    font-family:var(--font-display);
+    font-size:clamp(32px, 6vw, 56px);
+    font-weight:700;
+    margin-bottom:26px;
+    letter-spacing:-0.01em;
+  }
+  .footer-cta span{ color:var(--accent-signal); }
+  .footer-contacts{
+    display:flex;
+    justify-content:center;
+    gap:26px;
+    flex-wrap:wrap;
+    font-family:var(--font-mono);
+    font-size:14px;
+    color:var(--text-muted);
+    margin-bottom:50px;
+  }
+  .footer-contacts a:hover{ color:var(--accent-signal); }
+  .footer-meta{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--text-faint);
+    letter-spacing:0.04em;
+  }
+</style>
+</head>
+<body>
+
+  <div class="statusbar">
+    <div class="statusbar-inner">
+      <div class="brand">RH<span>/</span>CX</div>
+      <div class="nav-links">
+        <a href="#summary">Summary</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </div>
+      <div class="status-pill"><span class="status-dot"></span> OPEN TO OPPORTUNITIES</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-role">// Head of CRM — New Delhi, India</div>
+      <h1>Rahul Hajong</h1>
+      <p class="hero-sub">Customer Experience &amp; Operations leader with 10+ years scaling CRM, BPO and support functions — turning escalation chaos into measurable SLA performance.</p>
+      <div class="hero-companies">Shaped service operations at <b>GOBOULT</b> · <b>OnePlus</b> · <b>Sainsbury's</b> · <b>Adobe</b></div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:h.rahul1411@gmail.com">Email me →</a>
+        <a class="btn btn-ghost" href="tel:+918130307828">+91 81303 07828</a>
+        <a class="btn btn-ghost" href="#experience">View experience log ↓</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="ticker-frame">
+    <div class="ticker-track" id="tickerTrack">
+      <!-- items injected twice via JS for seamless loop -->
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="kpi-strip">
+      <div class="kpi"><div class="kpi-num">10+</div><div class="kpi-label">Years in CX &amp; Ops</div></div>
+      <div class="kpi"><div class="kpi-num">200+</div><div class="kpi-label">FTEs led, single program</div></div>
+      <div class="kpi"><div class="kpi-num">$2.1M</div><div class="kpi-label">ARR driven, Adobe SaaS</div></div>
+      <div class="kpi"><div class="kpi-num">35%</div><div class="kpi-label">FCR improvement delivered</div></div>
+    </div>
+
+    <section id="summary">
+      <div class="eyebrow">// Summary</div>
+      <h2>Built for scale, tuned for retention.</h2>
+      <p class="summary-text">
+        A dynamic, results-driven <strong>Customer Experience and CRM leader</strong> with progressive experience across CRM, e-commerce operations, BPO management, technical support, and SaaS sales enablement. Track record of leading large-scale service operations, improving customer experience, driving revenue through subscription sales, and deploying <strong>AI-led automation</strong> across outbound and chat support environments — including standing up GOBOULT's entire customer service operation at a new BPO site from scratch: strategy, cross-functional SOPs across IVR/Chat/ORM/Escalation, and ground-level execution with BPO leadership.
+      </p>
+    </section>
+
+    <section id="experience" class="section-border">
+      <div class="eyebrow">// Experience log</div>
+      <h2>Career timeline</h2>
+
+      <div class="timeline">
+
+        <div class="t-item active">
+          <div class="t-dot"></div>
+          <div class="t-head">
+            <span class="t-role">CRM Head</span>
+            <span class="t-badge">Active</span>
+          </div>
+          <div class="t-meta">GOBOULT, Exotic Mile Private Limited · Gurgaon <span class="sep">/</span> Mar 2025 — Current</div>
+          <ul class="t-bullets">
+            <li>Lead end-to-end customer support operations across BPO, warehouse and internal CRM functions — consistent, high-quality service across voice, chat, email and social.</li>
+            <li>Spearheaded the shift to AI-based customer service, driving automation for outbound and chat support to improve scalability and response efficiency without losing the customer-centric core.</li>
+            <li>Partner with tech and ops stakeholders to redesign workflows, SOPs and service journeys — faster resolutions, better agent productivity, stronger governance.</li>
+            <li>Drive data-backed performance reviews, SLA governance and vendor management to cut escalations and strengthen retention.</li>
+          </ul>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-head">
+            <span class="t-role">Operations Manager</span>
+            <span class="t-badge">Resolved</span>
+          </div>
+          <div class="t-meta">OnePlus Technology India Pvt. Ltd. (Adecco Payroll) · Noida <span class="sep">/</span> Oct 2024 — Mar 2025</div>
+          <ul class="t-bullets">
+            <li>Led a multi-functional team of 100+ across voice, email and social in a high-volume e-commerce environment.</li>
+            <li>Achieved 11.5% resolution-time reduction and 9.5% CSAT increase through workflow optimization across 50K+ monthly interactions.</li>
+            <li>Managed escalation governance, cutting AHT by 18% while holding 95% contractual compliance.</li>
+            <li>Delivered monthly performance dashboards driving 10% operational efficiency gains.</li>
+          </ul>
+          <div class="chip-row">
+            <span class="chip">FCR 92%</span>
+            <span class="chip">AHT −18%</span>
+            <span class="chip">CSAT +9.5%</span>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-head">
+            <span class="t-role">Operations Manager</span>
+            <span class="t-badge">Resolved</span>
+          </div>
+          <div class="t-meta">Concentrix Daksh Services India Pvt. Ltd. · Client: Sainsbury's · Kolkata <span class="sep">/</span> Jun 2024 — Oct 2024</div>
+          <ul class="t-bullets">
+            <li>Directed contact center operations for 150+ FTE, hitting 97% attendance adherence and 92% client scorecard performance.</li>
+            <li>Optimized workforce forecasting, supporting a 12% profitability improvement via billable-hour maximization.</li>
+            <li>Led performance coaching that reduced attrition by 14% across 5 direct reports and their frontline teams.</li>
+            <li>Partnered with 6 support functions (HR, Training, Quality), driving an 18% process-improvement implementation rate.</li>
+          </ul>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-head">
+            <span class="t-role">Manager Operations</span>
+            <span class="t-badge">Resolved</span>
+          </div>
+          <div class="t-meta">Teleperformance Global Business Pvt. Ltd. · Client: Adobe · Gurgaon <span class="sep">/</span> Feb 2023 — May 2024</div>
+          <ul class="t-bullets">
+            <li>Managed 200+ FTEs, 5 Assistant Managers and 20 Team Leads across Adobe programs — 95% SLA performance, 89% client NPS.</li>
+            <li>Led Adobe SaaS sales teams generating $2.1M ARR through Creative Cloud / Enterprise subscription sales to 17 international accounts.</li>
+            <li>Improved client retention by 23% through stakeholder governance and quarterly business reviews with C-level execs.</li>
+            <li>Supported 3 product launches, contributing 20% revenue growth through cross-functional execution.</li>
+          </ul>
+          <div class="chip-row">
+            <span class="chip">ARR +$2.1M</span>
+            <span class="chip">NPS 89%</span>
+            <span class="chip">Retention +23%</span>
+          </div>
+
+          <div class="ladder">
+            <div class="ladder-note">↳ Promotion path — same account, Teleperformance / Adobe, 2016–2024</div>
+            <div class="ladder-row"><span class="ladder-role">Sr. Technical Support Advisor</span><span class="ladder-date">Jul 2016 — Oct 2017</span></div>
+            <div class="ladder-row"><span class="ladder-role">Subject Matter Expert</span><span class="ladder-date">Nov 2017 — Jan 2019</span></div>
+            <div class="ladder-row"><span class="ladder-role">Assistant Manager, Customer Care</span><span class="ladder-date">Feb 2019 — Jun 2021</span></div>
+            <div class="ladder-row"><span class="ladder-role">Assistant Contact Center Manager</span><span class="ladder-date">Jun 2021 — Jan 2023</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="projects" class="section-border">
+      <div class="eyebrow">// Case files</div>
+      <h2>Selected projects</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <div class="project-id">CASE / ESCALATION-MATRIX</div>
+          <div class="project-title">Escalation Matrix</div>
+          <div class="project-dur">120 DAYS</div>
+          <div class="project-desc">Built into the service automation platform Customer One, with an integrated callback scheduler and a 3-ping system that alerts the designated team starting 60 minutes before a ticket's deadline, then again at 15, 30 and 15-minute intervals — in the advisor's own time zone. Gave escalations clarity, cut wait time, and closed tickets within committed SLAs while eliminating missed callbacks across time zones.</div>
+        </div>
+        <div class="project-card">
+          <div class="project-id">CASE / AHT-REDUCTION</div>
+          <div class="project-title">The AHT Project</div>
+          <div class="project-dur">120 DAYS</div>
+          <div class="project-desc">Diagnosed why average handle time was so inconsistent — isolating root causes across agent claims-handling experience, awareness of handle-time expectations, thin subject-matter-expert coverage, inadequate support ratios, and uneven call-mix across queues.</div>
+        </div>
+        <div class="project-card">
+          <div class="project-id">CASE / TEAM-OF-EXPERTS</div>
+          <div class="project-title">TEX — Team of Experts</div>
+          <div class="project-dur">ONGOING MODEL</div>
+          <div class="project-desc">A cross-functional model pairing agents with dedicated support teams to manage the unpredictable nature of customer queries — built around collaboration and rep-led innovation to actually solve the customer's problem, not just route it.</div>
+        </div>
+        <div class="project-card">
+          <div class="project-id">CASE / REMOTE-SUPPORT-L1L3</div>
+          <div class="project-title">Remote Support — L1 &amp; L3</div>
+          <div class="project-dur">PROCESS DESIGN</div>
+          <div class="project-desc">A volume-transmission process for active contact support: L1 owns issue confirmation on phone/chat, L3 resolves via remote session on product queues — splitting triage from resolution to move volume faster without losing accuracy.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section-border">
+      <div class="eyebrow">// Key achievements</div>
+      <h2>Logged &amp; verified</h2>
+      <ul class="achieve-list">
+        <li class="achieve-item"><span class="achieve-check">✓</span><span class="achieve-text"><b>+15% operational efficiency</b> through effective SLA parameter management.</span></li>
+        <li class="achieve-item"><span class="achieve-check">✓</span><span class="achieve-text"><b>+9.2% CSAT</b> via streamlined communication and negotiation processes.</span></li>
+        <li class="achieve-item"><span class="achieve-check">✓</span><span class="achieve-text"><b>+20% customer lifetime value</b> from retention strategies spanning proactive outreach, upselling and cross-selling.</span></li>
+        <li class="achieve-item"><span class="achieve-check">✓</span><span class="achieve-text"><b>+35% first-call resolution, −25% AHT</b> by rebuilding support workflows end to end.</span></li>
+        <li class="achieve-item"><span class="achieve-check">✓</span><span class="achieve-text"><b>+15% CSAT</b> from cross-team pain-point resolution with e-commerce, marketing and IT.</span></li>
+        <li class="achieve-item"><span class="achieve-check">✓</span><span class="achieve-text"><b>+12% team productivity</b> through structured performance reviews, feedback and upskilling programs.</span></li>
+        <li class="achieve-item"><span class="achieve-check">✓</span><span class="achieve-text"><b>+10% operational efficiency</b> by mining customer data and feedback for process improvements.</span></li>
+      </ul>
+    </section>
+
+    <section id="skills" class="section-border">
+      <div class="eyebrow">// System capabilities</div>
+      <h2>Skills &amp; tooling</h2>
+      <div class="skill-groups">
+        <div>
+          <div class="skill-group-title">CRM &amp; Customer Experience</div>
+          <div class="skill-chips">
+            <span class="skill-chip">CRM Strategy</span>
+            <span class="skill-chip">Customer Journey Mapping</span>
+            <span class="skill-chip">Client Retention</span>
+            <span class="skill-chip">Upselling &amp; Cross-selling</span>
+            <span class="skill-chip">Escalation Management</span>
+            <span class="skill-chip">CSAT / NPS</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">Operations Management</div>
+          <div class="skill-chips">
+            <span class="skill-chip">BPO Oversight</span>
+            <span class="skill-chip">SLA &amp; KPI Monitoring</span>
+            <span class="skill-chip">Workforce &amp; Resource Planning</span>
+            <span class="skill-chip">Process Optimization</span>
+            <span class="skill-chip">Project Management</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">Leadership &amp; Team Management</div>
+          <div class="skill-chips">
+            <span class="skill-chip">Team Building &amp; Coaching</span>
+            <span class="skill-chip">Performance Reviews</span>
+            <span class="skill-chip">Cross-functional Collaboration</span>
+            <span class="skill-chip">Attrition &amp; Engagement Strategy</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">Technical Proficiency</div>
+          <div class="skill-chips">
+            <span class="skill-chip">MS Dynamics 365</span>
+            <span class="skill-chip">IBM Sterling</span>
+            <span class="skill-chip">YODEL</span>
+            <span class="skill-chip">CAST</span>
+            <span class="skill-chip">JIRA</span>
+            <span class="skill-chip">ServiceNow</span>
+            <span class="skill-chip">Power BI</span>
+            <span class="skill-chip">Advanced Excel</span>
+            <span class="skill-chip">SQL</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">Strategic &amp; Analytical Thinking</div>
+          <div class="skill-chips">
+            <span class="skill-chip">Data Analysis</span>
+            <span class="skill-chip">Forecasting &amp; Budgeting</span>
+            <span class="skill-chip">Business Insights &amp; Reporting</span>
+            <span class="skill-chip">Root Cause Analysis</span>
+            <span class="skill-chip">Workflow Automation</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">Process Improvement &amp; Innovation</div>
+          <div class="skill-chips">
+            <span class="skill-chip">AHT Reduction</span>
+            <span class="skill-chip">Escalation Matrix Design</span>
+            <span class="skill-chip">Remote Support Models (L1–L3)</span>
+            <span class="skill-chip">SOP Development</span>
+            <span class="skill-chip">Coaching Frameworks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section-border">
+      <div class="eyebrow">// Education</div>
+      <h2>Foundations</h2>
+      <div class="edu-list">
+        <div class="edu-row">
+          <div>
+            <div class="edu-degree">Bachelor of Computer Applications (Hons.)</div>
+            <div class="edu-school">Computer Applications &amp; Database Administration · Lovely Professional University, Jalandhar</div>
+          </div>
+          <div class="edu-date">Aug 2011 — Sep 2014</div>
+        </div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-degree">Senior Secondary</div>
+            <div class="edu-school">Kendriya Vidyalaya, Ahmedabad</div>
+          </div>
+          <div class="edu-date">Apr 2010 — Mar 2011</div>
+        </div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-degree">High School</div>
+            <div class="edu-school">Kendriya Vidyalaya, Ahmedabad</div>
+          </div>
+          <div class="edu-date">Apr 2008 — Mar 2009</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-cta">Let's fix your <span>escalation curve.</span></div>
+      <div class="footer-contacts">
+        <a href="mailto:h.rahul1411@gmail.com">h.rahul1411@gmail.com</a>
+        <a href="tel:+918130307828">+91 81303 07828</a>
+        <span>New Delhi, India — 110045</span>
+      </div>
+      <div class="footer-meta">RAHUL HAJONG // HEAD OF CRM · LOG CLOSED — <span id="footerTime"></span></div>
+    </div>
+  </footer>
+
+<script>
+  // ---- Ticker content (built from real achievements) ----
+  const tickerItems = [
+    'FCR <b>+35%</b> // workflow optimization deployed',
+    'AHT <b>−25%</b> // average handling time reduction',
+    'ARR <b>+$2.1M</b> // Adobe Creative Cloud enterprise growth',
+    'CLV <b>+20%</b> // retention, upsell &amp; cross-sell strategy',
+    'ATTRITION <b>−14%</b> // performance coaching, 5 direct reports',
+    'CSAT <b>+9.2%</b> // streamlined communication &amp; negotiation',
+    'NPS <b>89%</b> // Adobe program, 200+ FTEs',
+    'RESOLUTION TIME <b>−11.5%</b> // OnePlus, 50K+ monthly interactions'
+  ];
+  const track = document.getElementById('tickerTrack');
+  const buildSet = () => tickerItems.map(t => `<span class="ticker-item">${t}</span>`).join('');
+  track.innerHTML = buildSet() + buildSet();
+
+  // ---- Scroll reveal ----
+  const revealEls = document.querySelectorAll('.t-item, .project-card');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ---- Footer live timestamp (IST) ----
+  const footerTime = document.getElementById('footerTime');
+  function updateTime(){
+    const opts = { timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false };
+    footerTime.textContent = new Intl.DateTimeFormat('en-GB', opts).format(new Date()) + ' IST';
+  }
+  updateTime();
+  setInterval(updateTime, 1000);
+</script>
+
+</body>
+</html>
